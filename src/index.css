@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #0A0A0A;
+  --surface-glass: rgba(255, 255, 255, 0.04);
+  --surface-glass-hover: rgba(255, 255, 255, 0.07);
+  --surface-overlay: rgba(14, 14, 18, 0.82);
+  --stroke-specular: rgba(255, 255, 255, 0.07);
+
+  --brand-primary: #6366F1;
+  --brand-primary-glow: rgba(99, 102, 241, 0.35);
+  --brand-secondary: #22D3EE;
+
+  --signal-commit: #10B981;
+  --signal-best-case: #F59E0B;
+  --signal-slippage: #F43F5E;
+  --signal-ai: #A78BFA;
+
+  --text-hero: #FFFFFF;
+  --text-primary: #F4F4F5;
+  --text-secondary: #A1A1AA;
+  --text-muted: #52525B;
+  --text-inverse: #0A0A0A;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+/* Ambient Obsidian Flight Deck Canvas */
+.flight-deck-canvas {
+  background-color: #0A0A0A;
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(99, 102, 241, 0.08), transparent 45%),
+    radial-gradient(circle at 85% 100%, rgba(16, 185, 129, 0.05), transparent 45%);
+  background-attachment: fixed;
+}
+
+/* Strict design.md Glassmorphic Surface Recipe */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: none;
+  border-radius: 20px;
+}
+
+.glass-overlay {
+  background: rgba(14, 14, 18, 0.82);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+}
+
+/* Mandatory Tabular Monospace for Financial & Telemetry Figures */
+.font-telemetry {
+  font-family: 'JetBrains Mono', 'Geist Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Minimalist Range Slider (What-If Telemetry Control Rail) */
+input[type='range'].telemetry-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range'].telemetry-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #F4F4F5;
+  cursor: pointer;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+input[type='range'].telemetry-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+
+input[type='range'].telemetry-slider:active::-webkit-slider-thumb,
+input[type='range'].telemetry-slider:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.15);
+  background: #FFFFFF;
+  box-shadow: 0 0 24px rgba(99, 102, 241, 0.65);
+}
+
+input[type='range'].telemetry-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: none;
+  border-radius: 9999px;
+  background: #F4F4F5;
+  cursor: pointer;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+input[type='range'].telemetry-slider:hover::-moz-range-thumb {
+  transform: scale(1.15);
+}
+
+input[type='range'].telemetry-slider:active::-moz-range-thumb {
+  background: #FFFFFF;
+  box-shadow: 0 0 24px rgba(99, 102, 241, 0.65);
+}
+
+/* Subtle Custom Scrollbar for Obsidian Surfaces */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+@keyframes pulse-slippage {
+  0%, 100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.animate-slippage-pulse {
+  animation: pulse-slippage 2.4s ease-in-out infinite;
+}
+
